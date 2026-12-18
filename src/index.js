@@ -1,21 +1,25 @@
 export default {
   async fetch(request, env) {
-    try {
-      const result = await env.DB.prepare(
-        "SELECT 1 AS test"
-      ).first();
+    const url = new URL(request.url);
 
-      return Response.json({
-        status: "online",
-        database: "connected",
-        test: result.test
-      });
+    if (url.pathname === "/records" && request.method === "GET") {
+      try {
+        const { results } = await env.DB
+          .prepare("SELECT * FROM records ORDER BY created_at DESC")
+          .all();
 
-    } catch (error) {
-      return Response.json({
-        status: "error",
-        message: error.message
-      }, { status: 500 });
+        return Response.json(results);
+      } catch (error) {
+        return Response.json(
+          { error: error.message },
+          { status: 500 }
+        );
+      }
     }
+
+    return Response.json(
+      { error: "Endpoint not found" },
+      { status: 404 }
+    );
   }
 };

@@ -11,10 +11,7 @@ export default {
 
         return Response.json(results);
       } catch (error) {
-        return Response.json(
-          { error: error.message },
-          { status: 500 }
-        );
+        return Response.json({ error: error.message }, { status: 500 });
       }
     }
 
@@ -23,40 +20,81 @@ export default {
       try {
         const body = await request.json();
 
-        if (!body.title || typeof body.title !== "string") {
-          return Response.json(
-            { error: "A title is required." },
-            { status: 400 }
-          );
+        if (!body.title || typeof body.title !== "string" || !body.title.trim()) {
+          return Response.json({ error: "A title is required." }, { status: 400 });
         }
 
         const result = await env.DB
           .prepare(
             "INSERT INTO records (title, content, category) VALUES (?, ?, ?)"
           )
-          .bind(
-            body.title,
-            body.content ?? "",
-            body.category ?? ""
-          )
+          .bind(body.title.trim(), body.content ?? "", body.category ?? "")
           .run();
 
         return Response.json({
           success: true,
           id: result.meta.last_row_id
         }, { status: 201 });
-
       } catch (error) {
-        return Response.json(
-          { error: error.message },
-          { status: 500 }
-        );
+        return Response.json({ error: error.message }, { status: 500 });
       }
     }
 
-    return Response.json(
-      { error: "Endpoint not found" },
-      { status: 404 }
-    );
+    // PUT: Update a record
+    if (url.pathname.match(/^\/records\/\d+$/) && request.method === "PUT") {
+      try {
+        const id = Number(url.pathname.split("/")[2]);
+        const body = await request.json();
+
+        if (!body.title || typeof body.title !== "string" || !body.title.trim()) {
+          return Response.json({ error: "A title is required." }, { status: 400 });
+        }
+
+        const result = await env.DB
+          .prepare(`
+            UPDATE records
+            SET title = ?, content = ?, category = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+          `)
+          .bind(
+            body.title.trim(),
+            body.content ?? "",
+            body.category ?? "",
+            id
+          )
+          .run();
+
+        if (result.meta.changes === 0) {
+          return Response.json({ error: "Record not found." }, { status: 404 });
+        }
+
+        return Response.json({ success: true });
+      } catch (error) {
+        return Response.json({ error: error.message }, { status: 500 });
+      }
+    }
+
+    // DELETE: Permanently delete a record
+    if (url.pathname.match(/^\/records\/\d+$/) && request.method === "DELETE") {
+      try {
+        const id = Number(url.pathname.split("/")[2]);
+
+        const result = await env.DB
+          .prepare("DELETE FROM records WHERE id = ?")
+          .bind(id)
+          .run();
+
+        if (result.meta.changes === 0) {
+          return Response.json({ error: "Record not found." }, { status: 404 });
+        }
+
+        return Response.json({ success: true });
+      } catch (error) {
+        return Response.json({ error: error.message }, { status: 500 });
+      }
+    }
+
+    return Response.json({ error: "Endpoint not found" }, { status: 404 });
   }
 };

@@ -21,10 +21,17 @@ h1 {
 	cursor: pointer;
 }
 
-#deleteDialog #buttonBox {
+#deleteDialog #deleteButtonBoxLeft {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: flex-end;
+	justify-content: left;
+	gap: 8px;
+}
+
+#deleteDialog #deleteButtonBoxRight {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: right;
 	gap: 8px;
 }
 

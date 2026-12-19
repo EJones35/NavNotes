@@ -14,10 +14,10 @@ h1 {
 }
 
 dialog {
-	display: flex;
     box-sizing: border-box;
-	min-width: 350px;
-	align-items: center;
+    width: 350px;
+    height: 300px;
+    max-width: calc(100% - 32px);
 }
 
 #subtitle {

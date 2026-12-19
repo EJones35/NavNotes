@@ -17,9 +17,9 @@ function loadRecords() {
         .then(data => {
             const recordList = document.getElementById("recordList");
 
-            if (response.json == "[]") {
+            if (data.length === 0) {
                 recordList.innerHTML = "No records found.";
-                return
+                return;
             }
 
             recordList.innerHTML = "";

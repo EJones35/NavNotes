@@ -22,6 +22,15 @@ function loadRecords() {
             data.forEach(record => {
                 const recordElement = document.createElement("div");
 
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                
+                deleteButton.addEventListener("click", () => {
+                    deleteRecord(record.id);
+                });
+                
+                recordElement.appendChild(deleteButton);
+
                 recordElement.innerHTML = `
                     <h3>${record.title}</h3>
                     <p>${record.content}</p>

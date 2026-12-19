@@ -206,7 +206,6 @@ async function initialise() {
 		            <div id="userList"></div>
 		        </section>
 		    `;
-		}
 
 		document.getElementById("viewUsers").addEventListener("click", async () => {
 		    const response = await fetch("/admin/users");
@@ -237,6 +236,7 @@ async function initialise() {
 		        userList.appendChild(userElement);
 		    });
 		});
+	}
 		
         document.getElementById("mainContent").innerHTML += `<form id="recordForm">
     			    <input type="text" id="recordTitle" placeholder="Title (Required)" required>

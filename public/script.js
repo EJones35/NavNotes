@@ -246,7 +246,7 @@ async function initialise() {
 					    <option value="Objective">
 					    <option value="Other">
 					  </datalist>
-					// <input type="text" id="recordCategory" placeholder="Category">
+					<!-- <input type="text" id="recordCategory" placeholder="Category"> -->
 					<textarea id="recordContent" placeholder="Content"></textarea>
 					<button type="submit">Create record</button>
 				</form>

@@ -96,7 +96,7 @@ function loadRecords() {
 
                 recordElement.innerHTML = `
                     <h3>${record.title}</h3>
-                    <p id="category" class="pill-button">${record.category}</p>
+                    <p id="category" class="pill">${record.category}</p>
                     <p>${record.content}</p>
                 `;
 

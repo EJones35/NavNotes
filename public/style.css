@@ -22,8 +22,8 @@ dialog {
 }
 
 #profile-picture {
-    width: 1em;
-    height: 1em;
+    width: 2em;
+    height: 2em;
     border-radius: 50%;
     object-fit: cover;
     vertical-align: middle;

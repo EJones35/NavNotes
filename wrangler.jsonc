@@ -1,18 +1,22 @@
 {
-  "name": "personal-database-api",
-  "main": "src/index.js",
-  "compatibility_date": "2026-12-18",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "personal-database",
-      "database_id": "2c82dbaf-0fb2-45a1-9146-de054b2dfa88"
-    }
-  ],
-  "observability": {
-    "logs": {
-      "enabled": true,
-      "invocation_logs": true
-    }
-  }
+	"name": "personal-database-api",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-18",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "personal-database",
+			"database_id": "2c82dbaf-0fb2-45a1-9146-de054b2dfa88"
+		}
+	],
+	"observability": {
+		"logs": {
+			"enabled": true,
+			"invocation_logs": true
+		}
+	}
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS"
+	}
 }

@@ -50,7 +50,7 @@ function loadRecords() {
 
                 recordElement.innerHTML = `
                     <h3>${record.title}</h3>
-                    <p id="subtitle">${record.category}</p>
+                    <p id="category">${record.category}</p>
                     <p>${record.content}</p>
                 `;
                 

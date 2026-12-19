@@ -77,8 +77,9 @@ dialog {
 	color: red;
 }
 
-.pill-button {
+.pill {
 	border-radius: 9999px;
 	padding: 10px 24px;
 	background-color: red;
+	display: inline-block;
 }

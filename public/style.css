@@ -12,3 +12,7 @@ html {
 h1 {
   text-align: center;
 }
+
+.deleteDialog {
+  background-color: red;
+}

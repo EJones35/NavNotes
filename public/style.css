@@ -17,6 +17,17 @@ h1 {
 	background-color: rgba(255,0,0,0.55);
 }
 
+#deleteDialog #confirmDelete, #deleteDialog #cancelDelete {
+	cursor: pointer;
+}
+
+#deleteDialog #buttonBox {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
 #deleteDialog #deleteWarningInfo {
 	color: rgba(0,0,0,0.55);
 	font-size: 0.7rem;

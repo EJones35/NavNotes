@@ -309,6 +309,35 @@ export default {
       }
     }
 
+    // GET: Retrieve all users (Admin only)
+    if (url.pathname === "/admin/users" && request.method === "GET") {
+        const user = await getAuthenticatedUser(request, env);
+    
+        if (!user || user.email.toLowerCase() !== env.ADMIN_EMAIL.toLowerCase()) {
+            return Response.json(
+                { error: "Access denied." },
+                { status: 403 }
+            );
+        }
+    
+        try {
+            const { results } = await env.DB
+                .prepare(`
+                    SELECT id, name, email, picture, created_at
+                    FROM users
+                    ORDER BY created_at DESC
+                `)
+                .all();
+    
+            return Response.json(results);
+        } catch (error) {
+            return Response.json(
+                { error: "Failed to retrieve users." },
+                { status: 500 }
+            );
+        }
+    }
+
     // GET: Health check
     if (url.pathname === "/health" && request.method === "GET") {
       try {

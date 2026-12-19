@@ -15,6 +15,7 @@ h1 {
 
 dialog {
     box-sizing: border-box;
+	min-width: 350px;
 }
 
 #subtitle {

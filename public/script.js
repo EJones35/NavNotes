@@ -210,6 +210,7 @@ async function initialise() {
 			getDatabaseHealth();
 
 		document.getElementById("viewUsers").addEventListener("click", async () => {
+			console.log("View Users clicked");
 			const response = await fetch("/admin/users");
 		
 			if (!response.ok) {

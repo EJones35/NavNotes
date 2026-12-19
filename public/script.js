@@ -272,6 +272,9 @@ async function initialise() {
 			
 			if (selectedCategory === "Other") {
 			    category = document.getElementById("customCategory").value.trim();
+				if (!category) {
+					category = "Other";
+				}
 			} else {
 			    category = selectedCategory;
 			}

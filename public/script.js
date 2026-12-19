@@ -207,6 +207,36 @@ async function initialise() {
 		        </section>
 		    `;
 		}
+
+		document.getElementById("viewUsers").addEventListener("click", async () => {
+		    const response = await fetch("/admin/users");
+		
+		    if (!response.ok) {
+		        alert("Failed to retrieve users.");
+		        return;
+		    }
+		
+		    const users = await response.json();
+		    const userList = document.getElementById("userList");
+		
+		    userList.innerHTML = "";
+		
+		    users.forEach(user => {
+		        const userElement = document.createElement("div");
+		
+		        const name = document.createElement("h3");
+		        name.textContent = user.name || "Unnamed user";
+		
+		        const email = document.createElement("p");
+		        email.textContent = user.email;
+		
+		        const joined = document.createElement("p");
+		        joined.textContent = `Joined: ${user.created_at}`;
+		
+		        userElement.append(name, email, joined);
+		        userList.appendChild(userElement);
+		    });
+		});
 		
         document.getElementById("mainContent").innerHTML += `<form id="recordForm">
     			    <input type="text" id="recordTitle" placeholder="Title (Required)" required>

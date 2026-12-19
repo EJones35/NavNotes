@@ -239,14 +239,14 @@ async function initialise() {
 		
 		document.getElementById("mainContent").innerHTML += `<form id="recordForm">
 					<input type="text" id="recordTitle" placeholder="Title (Required)" required>
-					<datalist id="recordCategory">
-					    <option value="Information">
-					    <option value="Location">
-					    <option value="Person">
-					    <option value="Objective">
-					    <option value="Other">
-					  </datalist>
-					<!-- <input type="text" id="recordCategory" placeholder="Category"> -->
+					<select id="recordCategory">
+					    <option value="">Select a category</option>
+					    <option value="Information">Information</option>
+					    <option value="Location">Location</option>
+					    <option value="Person">Person</option>
+					    <option value="Objective">Objective</option>
+					    <option value="Other">Other</option>
+					</select>
 					<textarea id="recordContent" placeholder="Content"></textarea>
 					<button type="submit">Create record</button>
 				</form>

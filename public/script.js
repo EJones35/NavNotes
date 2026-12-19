@@ -14,33 +14,38 @@ function getDatabaseHealth() {
         });
 }
 
-async function getAuthDetails()
-  const response = await fetch("/auth/me");
+async function getAuthDetails() {
+    const response = await fetch("/auth/me");
 
-  if (!response.ok) {
-    return false;
-  }
+    if (!response.ok) {
+        return null;
+    }
 
-  const data = await response.json();
+    const data = await response.json();
 
-return data
+    if (!data.authenticated) {
+        return null;
+    }
+
+    return data.user;
+}
 
 async function checkAuthentication() {
-  const data = getAuthDetails();
+    const user = await getAuthDetails();
 
-  return data.authenticated;
+    return user !== null;
 }
 
 async function getSignedInName() {
-  const data = getAuthDetails();
+    const user = await getAuthDetails();
 
-  return data.name;
+    return user ? user.name : null;
 }
 
 async function getSignedInEmail() {
-  const data = getAuthDetails();
+    const user = await getAuthDetails();
 
-  return data.email;
+    return user ? user.email : null;
 }
 
 function loadRecords() {
@@ -209,13 +214,20 @@ document.getElementById("recordForm").addEventListener("submit", function(event)
     });
 });
 
-const isSignedIn = await checkAuthentication();
+async function initialise() {
+    const user = await getAuthDetails();
 
-if (isSignedIn) {
-  document.getElementById("signIn").innerHTML = `<p>Signed in as ${getSignedInName()} (${getSignedInEmail()})</p>`
-} else {
-  document.getElementById("signIn").innerHTML = `<button onclick="window.location.href='/auth/google'">Sign In</button>`;
+    if (user) {
+        document.getElementById("signIn").innerHTML =
+            `<p>Signed in as ${user.name} (${user.email})</p>`;
+
+        loadRecords();
+    } else {
+        document.getElementById("signIn").innerHTML =
+            `<button onclick="window.location.href='/auth/google'">Sign In</button>`;
+    }
+
+    getDatabaseHealth();
 }
 
-getDatabaseHealth();
-loadRecords();
+initialise();

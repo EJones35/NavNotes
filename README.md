@@ -8,8 +8,8 @@ Designed for tracking various objectives or other mission-specific information, 
 To use NavNotes, sign in with Google so that your data is saved across devices.
 
 ## Credits
-Idea: Cadet Fraser
+**Idea:** Cadet Fraser
 
-Bridge Command: Parabolic Theatre
+**Bridge Command:** Parabolic Theatre
 
 I do not own nor claim credit to Bridge Command or Parabolic Theatre.

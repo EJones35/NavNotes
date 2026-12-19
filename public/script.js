@@ -47,10 +47,11 @@ function loadRecords() {
                 
                 editButton.addEventListener("click", () => {
                     recordToEdit = record.id;
-                
-                    document.getElementById("editMessage").innerHTML =
-                        `Editing <b>${record.title}</b>`;
-                
+
+                    document.getElementById("editTitle").value = record.title;
+                    document.getElementById("editCategory").value = record.category;
+                    document.getElementById("editContent").value = record.content;
+                    
                     document.getElementById("editDialog").showModal();
                 });
 
@@ -90,8 +91,12 @@ function deleteRecord(id) {
     });
 }
 
-function editRecord(record) {
-    fetch(`/records/${record.id}`, {
+function editRecord(id) {
+    const title = document.getElementById("editTitle").value;
+    const category = document.getElementById("editCategory").value;
+    const content = document.getElementById("editContent").value;
+
+    fetch(`/records/${id}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
@@ -102,7 +107,13 @@ function editRecord(record) {
             content: content
         })
     })
-    .then(response => response.json())
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Failed to update record.");
+        }
+
+        return response.json();
+    })
     .then(data => {
         console.log(data);
         loadRecords();

@@ -1,7 +1,12 @@
 :root {
   --background: midnightblue;
+  --text: white;
 }
 
 html {
   background-color: var(--background);
+}
+
+h1 {
+  text-color: var(--text);
 }

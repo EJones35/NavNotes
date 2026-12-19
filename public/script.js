@@ -197,7 +197,18 @@ async function initialise() {
             
             <p><span><img id="profile-picture" src="${user.picture}" alt="${user.name}'s Google profile picture"></span> Signed in as ${user.name} (${user.email})</p>
             <button onclick="logout()">Sign Out</button>`;
-        document.getElementById("mainContent").innerHTML = `<form id="recordForm">
+
+		if (user.email.toLowerCase() === "ethan@garyjones.co.uk") {
+		    document.getElementById("mainContent").innerHTML = `
+		        <section id="adminSection">
+		            <h2>Admin</h2>
+		            <button id="viewUsers">View Users</button>
+		            <div id="userList"></div>
+		        </section>
+		    `;
+		}
+		
+        document.getElementById("mainContent").innerHTML += `<form id="recordForm">
     			    <input type="text" id="recordTitle" placeholder="Title (Required)" required>
     			    <input type="text" id="recordCategory" placeholder="Category">
     			    <textarea id="recordContent" placeholder="Content"></textarea>

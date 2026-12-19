@@ -1,12 +1,14 @@
 function getDatabaseHealth() {
-	fetch("/health")
-		.then(response => response.json())
-		.then(data => {
-			return `API: ${data.status} | Database: ${data.database}`;
-		})
-		.catch(error => {
-			return `API connection failed: ${error}`;
-		});
+    fetch("/health")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("databaseHealth").textContent =
+                `API: ${data.status} | Database: ${data.database}`;
+        })
+        .catch(error => {
+            document.getElementById("databaseHealth").textContent =
+                `API connection failed: ${error}`;
+        });
 }
 
 function loadRecords() {
@@ -34,5 +36,5 @@ function loadRecords() {
         });
 }
 
-document.getElementById("databaseHealth").textContent = getDatabaseHealth()
+getDatabaseHealth()
 loadRecords();

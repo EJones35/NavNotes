@@ -1,4 +1,5 @@
 let recordToDelete = null;
+let recordToEdit = null;
 
 function getDatabaseHealth() {
     fetch("/health")
@@ -45,7 +46,12 @@ function loadRecords() {
                 editButton.textContent = "Edit";
                 
                 editButton.addEventListener("click", () => {
-                    editRecord(record);
+                    recordToEdit = record.id;
+                
+                    document.getElementById("editMessage").innerHTML =
+                        `Editing <b>${record.title}</b>`;
+                
+                    document.getElementById("editDialog").showModal();
                 });
 
                 recordElement.innerHTML = `

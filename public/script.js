@@ -36,16 +36,20 @@ async function checkAuthentication() {
     return user !== null;
 }
 
-async function getSignedInName() {
-    const user = await getAuthDetails();
+async function logout() {
+    try {
+        const response = await fetch("/auth/logout", {
+            method: "POST"
+        });
 
-    return user ? user.name : null;
-}
+        if (!response.ok) {
+            throw new Error("Failed to log out.");
+        }
 
-async function getSignedInEmail() {
-    const user = await getAuthDetails();
-
-    return user ? user.email : null;
+        window.location.reload();
+    } catch (error) {
+        console.error(error);
+    }
 }
 
 function loadRecords() {
@@ -218,9 +222,9 @@ async function initialise() {
     const user = await getAuthDetails();
 
     if (user) {
-        document.getElementById("signIn").innerHTML =
-            `<p>Signed in as ${user.name} (${user.email})</p>`;
-
+        document.getElementById("signIn").innerHTML = `
+            <p>Signed in as ${user.name} (${user.email})</p>
+            <button onclick="logout()">Sign Out</button>`;
         loadRecords();
     } else {
         document.getElementById("signIn").innerHTML =

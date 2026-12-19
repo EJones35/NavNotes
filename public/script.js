@@ -198,50 +198,47 @@ async function initialise() {
 			<p><span><img id="profile-picture" src="${user.picture}" alt="${user.name}'s Google profile picture"></span> Signed in as ${user.name} (${user.email})</p>
 			<button onclick="logout()">Sign Out</button>`;
 
-		if (user.email.toLowerCase() === "ethan@garyjones.co.uk") {
-			console.log("Admin condition reached");
-			document.getElementById("mainContent").innerHTML = `
-				<section id="adminSection">
-					<h2>Admin</h2>
-					<p id="databaseHealth"></p>
-					<button id="viewUsers">View Users</button>
-					<div id="userList"></div>
-				</section>
-			`;
-			getDatabaseHealth();
-
-		document.getElementById("viewUsers").addEventListener("click", async () => {
-    		console.log("Original handler now works");
-			const response = await fetch("/admin/users");
+		document.getElementById("mainContent").innerHTML = `
+		    <section id="adminSection">
+		        <h2>Admin</h2>
+		        <p id="databaseHealth"></p>
+		        <h3>Registered Users</h3>
+		        <div id="userList"></div>
+		    </section>
+		`;
 		
-			if (!response.ok) {
-				alert("Failed to retrieve users.");
-				return;
-			}
+		getDatabaseHealth();
 		
-			const users = await response.json();
-			const userList = document.getElementById("userList");
+		fetch("/admin/users")
+		    .then(response => {
+		        if (!response.ok) {
+		            throw new Error("Failed to retrieve users.");
+		        }
 		
-			userList.innerHTML = "";
+		        return response.json();
+		    })
+		    .then(users => {
+		        const userList = document.getElementById("userList");
 		
-			users.forEach(user => {
-				const userElement = document.createElement("div");
+		        users.forEach(user => {
+		            const userElement = document.createElement("div");
 		
-				const name = document.createElement("h3");
-				name.textContent = user.name || "Unnamed user";
+		            const name = document.createElement("h3");
+		            name.textContent = user.name || "Unnamed user";
 		
-				const email = document.createElement("p");
-				email.textContent = user.email;
+		            const email = document.createElement("p");
+		            email.textContent = user.email;
 		
-				const joined = document.createElement("p");
-				joined.textContent = `Joined: ${user.created_at}`;
+		            const joined = document.createElement("p");
+		            joined.textContent = `Joined: ${user.created_at}`;
 		
-				userElement.append(name, email, joined);
-				userList.appendChild(userElement);
-			});
-		});
-		console.log("View Users handler registered");
-	}
+		            userElement.append(name, email, joined);
+		            userList.appendChild(userElement);
+		        });
+		    })
+		    .catch(error => {
+		        console.error(error);
+		    });
 		
 		document.getElementById("mainContent").innerHTML += `<form id="recordForm">
 					<input type="text" id="recordTitle" placeholder="Title (Required)" required>

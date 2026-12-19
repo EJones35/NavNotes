@@ -142,7 +142,19 @@ function deleteRecord(id) {
 
 function editRecord(id) {
     const title = document.getElementById("editTitle").value;
-    const category = document.getElementById("editCategory").value;
+    const selectedCategory = document.getElementById("editCategory").value;
+    let category;
+
+    if (selectedCategory === "Other") {
+        category = document.getElementById("editCustomCategory").value.trim();
+
+        if (!category) {
+            category = "Other";
+        }
+    } else {
+        category = selectedCategory;
+    }
+
     const content = document.getElementById("editContent").value;
 
     fetch(`/records/${id}`, {

@@ -45,7 +45,7 @@ dialog {
 }
 
 #editDialog #confirmEdit {
-	background-color: rgba(0,0,255,0.55);
+	background-color: rgba(0,255,0,0.55);
 }
 
 #editDialog #confirmEdit, #editDialog #cancelEdit {

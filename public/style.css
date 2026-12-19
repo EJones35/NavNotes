@@ -38,6 +38,21 @@ h1 {
 	text-align: center;
 }
 
+#editDialog #confirmEdit {
+	background-color: rgba(0,0,255,0.55);
+}
+
+#editDialog #confirmEdit, #editDialog #cancelEdit {
+	cursor: pointer;
+}
+
+#editButtonBox {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
 #category {
 	font-size: 0.9rem;
 }

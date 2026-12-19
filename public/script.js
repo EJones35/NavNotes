@@ -239,6 +239,7 @@ async function initialise() {
 				userList.appendChild(userElement);
 			});
 		});
+		console.log("View Users handler registered");
 	}
 		
 		document.getElementById("mainContent").innerHTML += `<form id="recordForm">

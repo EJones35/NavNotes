@@ -267,7 +267,14 @@ async function initialise() {
 			event.preventDefault();
 		
 			const title = document.getElementById("recordTitle").value;
-			const category = document.getElementById("recordCategory").value;
+			const selectedCategory = document.getElementById("recordCategory").value;
+			let category;
+			
+			if (selectedCategory === "Other") {
+			    category = document.getElementById("customCategory").value.trim();
+			} else {
+			    category = selectedCategory;
+			}
 			const content = document.getElementById("recordContent").value;
 		
 			fetch("/records", {

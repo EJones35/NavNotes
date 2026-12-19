@@ -2,6 +2,24 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // GET: Health check
+    if (url.pathname === "/health" && request.method === "GET") {
+      try {
+        await env.DB.prepare("SELECT 1").first();
+    
+        return Response.json({
+          status: "online",
+          database: "connected"
+        });
+      } catch (error) {
+        return Response.json({
+          status: "error",
+          database: "disconnected",
+          error: error.message
+        }, { status: 500 });
+      }
+    }
+
     // GET: Retrieve all records
     if (url.pathname === "/records" && request.method === "GET") {
       try {

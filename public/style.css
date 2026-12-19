@@ -76,3 +76,8 @@ dialog {
 #required {
 	color: red;
 }
+
+.pill-button {
+  border-radius: 9999px;
+  padding: 10px 24px;
+}

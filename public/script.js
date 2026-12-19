@@ -223,7 +223,8 @@ async function initialise() {
 
     if (user) {
         document.getElementById("signIn").innerHTML = `
-            <p>Signed in as ${user.name} (${user.email})</p>
+            
+            <p><span><img src="${name.picture}" alt="${name.name}'s Google profile picture"></span> Signed in as ${user.name} (${user.email})</p>
             <button onclick="logout()">Sign Out</button>`;
         loadRecords();
     } else {

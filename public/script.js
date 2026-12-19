@@ -14,6 +14,35 @@ function getDatabaseHealth() {
         });
 }
 
+async function getAuthDetails()
+  const response = await fetch("/auth/me");
+
+  if (!response.ok) {
+    return false;
+  }
+
+  const data = await response.json();
+
+return data
+
+async function checkAuthentication() {
+  const data = getAuthDetails();
+
+  return data.authenticated;
+}
+
+async function getSignedInName() {
+  const data = getAuthDetails();
+
+  return data.name;
+}
+
+async function getSignedInEmail() {
+  const data = getAuthDetails();
+
+  return data.email;
+}
+
 function loadRecords() {
     fetch("/records")
         .then(response => response.json())
@@ -179,6 +208,14 @@ document.getElementById("recordForm").addEventListener("submit", function(event)
         console.error("Failed to create record:", error);
     });
 });
+
+const isSignedIn = await checkAuthentication();
+
+if (isSignedIn) {
+  document.getElementById("signIn").innerHTML = `<p>Signed in as ${getSignedInName()} (${getSignedInEmail()})</p>`
+} else {
+  document.getElementById("signIn").innerHTML = `<button onclick="window.location.href='/auth/google'">Sign In</button>`;
+}
 
 getDatabaseHealth();
 loadRecords();

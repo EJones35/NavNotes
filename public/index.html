@@ -22,7 +22,14 @@
 			    <p>Enter new title: (Required)</p>
 				<input type="text" id="editTitle" placeholder="Title" required>
 				<p>Enter new category:</p>
-			    <input type="text" id="editCategory" placeholder="Category">
+			    <select id="recordCategory">
+                    <option value="">Select a category</option>
+                    <option value="Information">Information</option>
+                    <option value="Location">Location</option>
+                    <option value="Person">Person</option>
+                    <option value="Objective">Objective</option>
+                    <option value="Other">Other</option>
+                </select>
 				<p>Enter new content:</p>
 			    <textarea id="editContent" placeholder="Content"></textarea>
 				

@@ -25,7 +25,7 @@ function loadRecords() {
                 recordElement.innerHTML = `
                     <h3>${record.title}</h3>
                     <p>${record.content}</p>
-                    <small>${record.category}</small>
+                    <small><b>Category:</b> ${record.category}</small>
                 `;
 
                 recordList.appendChild(recordElement);

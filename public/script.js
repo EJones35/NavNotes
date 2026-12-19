@@ -91,15 +91,6 @@ function deleteRecord(id) {
 }
 
 function editRecord(record) {
-    const title = prompt("Record title:", record.title);
-    if (title === null) return;
-
-    const category = prompt("Record category:", record.category);
-    if (category === null) return;
-
-    const content = prompt("Record content:", record.content);
-    if (content === null) return;
-
     fetch(`/records/${record.id}`, {
         method: "PUT",
         headers: {
@@ -128,6 +119,20 @@ document.getElementById("confirmDelete").addEventListener("click", () => {
     }
 
     document.getElementById("deleteDialog").close();
+});
+
+document.getElementById("cancelDelete").addEventListener("click", () => {
+    recordToDelete = null;
+    document.getElementById("deleteDialog").close();
+});
+
+document.getElementById("confirmEdit").addEventListener("click", () => {
+    if (recordToEdit !== null) {
+        editRecord(recordToEdit);
+        recordToEdit = null;
+    }
+
+    document.getElementById("editDialog").close();
 });
 
 document.getElementById("cancelDelete").addEventListener("click", () => {

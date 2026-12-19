@@ -33,6 +33,26 @@ export default {
       }
     }
 
+    // GET: Retrieve a specific record
+    if (url.pathname.match(/^\/records\/\d+$/) && request.method === "GET") {
+      try {
+        const id = Number(url.pathname.split("/")[2]);
+    
+        const record = await env.DB
+          .prepare("SELECT * FROM records WHERE id = ?")
+          .bind(id)
+          .first();
+    
+        if (!record) {
+          return Response.json({ error: "Record not found." }, { status: 404 });
+        }
+    
+        return Response.json(record);
+      } catch (error) {
+        return Response.json({ error: error.message }, { status: 500 });
+      }
+    }
+
     // POST: Create a record
     if (url.pathname === "/records" && request.method === "POST") {
       try {

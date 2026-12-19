@@ -48,6 +48,7 @@ function loadRecords() {
                 `;
                 
                 recordElement.appendChild(deleteButton);
+                recordElement.appendChild(editButton);
                 recordList.appendChild(recordElement);
             });
         })
@@ -130,5 +131,5 @@ document.getElementById("recordForm").addEventListener("submit", function(event)
     });
 });
 
-getDatabaseHealth()
+getDatabaseHealth();
 loadRecords();

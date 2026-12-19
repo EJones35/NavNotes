@@ -31,7 +31,9 @@ function loadRecords() {
                 deleteButton.textContent = "Delete";
                 
                 deleteButton.addEventListener("click", () => {
-                    deleteRecord(record.id);
+                    if (confirm(`Delete record ${record.name} (${record.category})?`)) {
+                        deleteRecord(record.id);
+                    }
                 });
 
                 const editButton = document.createElement("button");

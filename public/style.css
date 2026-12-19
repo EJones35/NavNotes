@@ -1,22 +1,24 @@
 :root {
-  --background: midnightblue;
-  --text: white;
+	--background: midnightblue;
+	--text: white;
 }
 
 html {
-  background-color: var(--background);
-  color: var(--text);
-  font-family: "Exo 2", sans-serif;
+	background-color: var(--background);
+	color: var(--text);
+	font-family: "Exo 2", sans-serif;
 }
 
 h1 {
-  text-align: center;
+	text-align: center;
 }
 
 #deleteDialog #confirmDelete {
-  background-color: rgba(255,0,0,0.55);
+	background-color: rgba(255,0,0,0.55);
 }
 
 #deleteDialog #deleteWarningInfo {
-  color: rgba(255,255,255,0.55)
+	color: rgba(0,0,0,0.55)
+	font-size: 0.7rem;
+	text-align: center;
 }

@@ -8,7 +8,7 @@
       "database_name": "personal-database",
       "database_id": "2c82dbaf-0fb2-45a1-9146-de054b2dfa88"
     }
-  ]
+  ],
   "observability": {
     "logs": {
       "enabled": true,

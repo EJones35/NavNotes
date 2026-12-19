@@ -13,6 +13,12 @@ h1 {
 	text-align: center;
 }
 
+dialog {
+    width: 350px;
+    height: 250px;
+    box-sizing: border-box;
+}
+
 #subtitle {
 	text-align: center;
 }

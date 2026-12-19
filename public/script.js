@@ -35,8 +35,8 @@ function loadRecords() {
                 deleteButton.addEventListener("click", () => {
                     recordToDelete = record.id;
                 
-                    document.getElementById("deleteMessage").textContent =
-                        `Are you sure you want to delete "${record.title}"?`;
+                    document.getElementById("deleteMessage").innerHTML =
+                        `<p id="deleteMessage">Are you sure you want to delete <b>${record.title}</b>?</p>`;
                 
                     document.getElementById("deleteDialog").showModal();
                 });

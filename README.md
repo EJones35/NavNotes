@@ -7,6 +7,7 @@ Designed for tracking various objectives or other mission-specific information, 
 
 ## Credits
 Idea: Cadet Fraser
+
 Bridge Command: Parabolic Theatre
 
 I do not own nor claim credit to Bridge Command or Parabolic Theatre.

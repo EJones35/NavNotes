@@ -226,10 +226,24 @@ async function initialise() {
             
             <p><span><img id="profile-picture" src="${user.picture}" alt="${user.name}'s Google profile picture"></span> Signed in as ${user.name} (${user.email})</p>
             <button onclick="logout()">Sign Out</button>`;
+        document.getElementById("mainContent").innerHTML = `<form id="recordForm">
+    			    <input type="text" id="recordTitle" placeholder="Title (Required)" required>
+    			    <input type="text" id="recordCategory" placeholder="Category">
+    			    <textarea id="recordContent" placeholder="Content"></textarea>
+    			    <button type="submit">Create record</button>
+    			</form>
+
+			    <section id="records">
+    			    <h2>Records</h2>
+    			    <div id="recordList"></div>
+    			</section>`;
+        
         loadRecords();
     } else {
         document.getElementById("signIn").innerHTML =
             `<button onclick="window.location.href='/auth/google'">Sign In</button>`;
+
+         document.getElementById("mainContent").innerHTML = `<p>Sign in to view records</p>`
     }
 
     getDatabaseHealth();

@@ -197,17 +197,6 @@ async function initialise() {
 			
 			<p><span><img id="profile-picture" src="${user.picture}" alt="${user.name}'s Google profile picture"></span> Signed in as ${user.name} (${user.email})</p>
 			<button onclick="logout()">Sign Out</button>`;
-
-		document.getElementById("mainContent").innerHTML = `
-		    <section id="adminSection">
-		        <h2>Admin</h2>
-		        <p id="databaseHealth"></p>
-		        <h3>Registered Users</h3>
-		        <div id="userList"></div>
-		    </section>
-		`;
-		
-		getDatabaseHealth();
 		
 		fetch("/admin/users")
 		    .then(response => {
@@ -218,6 +207,17 @@ async function initialise() {
 		        return response.json();
 		    })
 		    .then(users => {
+				document.getElementById("mainContent").innerHTML = `
+				    <section id="adminSection">
+				        <h2>Admin</h2>
+				        <p id="databaseHealth"></p>
+				        <h3>Registered Users</h3>
+				        <div id="userList"></div>
+				    </section>
+				`;
+				
+				getDatabaseHealth();
+				
 		        const userList = document.getElementById("userList");
 		
 		        users.forEach(user => {

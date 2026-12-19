@@ -26,6 +26,21 @@
 			    <div id="recordList"></div>
 			</section>
 
+			<dialog id="editDialog">
+			    <h2>Edit record</h2>
+			    <p>Enter new title:</p>
+				<input type="text" id="recordTitle" placeholder="Title" required>
+				<p>Enter new category:</p>
+			    <input type="text" id="recordCategory" placeholder="Category">
+				<p>Enter new content:</p>
+			    <textarea id="recordContent" placeholder="Content"></textarea>
+				
+				<div id="deleteButtonBox">
+					<button id="cancelEdit">Cancel</button>
+				    <button id="confirmEdit">Confirm</button>
+				</div>
+			</dialog>
+
 			<dialog id="deleteDialog">
 			    <h2>Delete record?</h2>
 			    <p id="deleteMessage"></p>

@@ -44,7 +44,7 @@ function loadRecords() {
                 recordElement.innerHTML = `
                     <h3>${record.title}</h3>
                     <p>${record.content}</p>
-                    <small><b>Category:</b> ${record.category}</small>
+                    <p>${record.category}</p>
                 `;
                 
                 recordElement.appendChild(deleteButton);

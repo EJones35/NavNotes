@@ -79,7 +79,7 @@ dialog {
 
 .pill {
 	border-radius: 9999px;
-	padding: 10px 24px;
+	padding: 5px;
 	background-color: red;
 	display: inline-block;
 }

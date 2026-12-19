@@ -1,3 +1,35 @@
+function generateToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+
+  return Array.from(bytes)
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function hashToken(token) {
+  const data = new TextEncoder().encode(token);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+
+  return Array.from(new Uint8Array(hash))
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function getCookie(request, name) {
+  const cookies = request.headers.get("Cookie") || "";
+
+  for (const cookie of cookies.split(";")) {
+    const [key, ...value] = cookie.trim().split("=");
+
+    if (key === name) {
+      return value.join("=");
+    }
+  }
+
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);

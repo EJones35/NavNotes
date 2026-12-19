@@ -135,9 +135,9 @@ document.getElementById("confirmEdit").addEventListener("click", () => {
     document.getElementById("editDialog").close();
 });
 
-document.getElementById("cancelDelete").addEventListener("click", () => {
-    recordToDelete = null;
-    document.getElementById("deleteDialog").close();
+document.getElementById("cancelEdit").addEventListener("click", () => {
+    recordToEdit = null;
+    document.getElementById("editDialog").close();
 });
 
 document.getElementById("recordForm").addEventListener("submit", function(event) {

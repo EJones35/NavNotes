@@ -210,7 +210,7 @@ async function initialise() {
 			`;
 			getDatabaseHealth();
 
-		document.getElementById("viewUsers").addEventListener("click", () => {
+		document.getElementById("viewUsers").addEventListener("click", async () => {
     		console.log("Original handler now works");
 			const response = await fetch("/admin/users");
 		

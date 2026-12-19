@@ -199,6 +199,7 @@ async function initialise() {
 			<button onclick="logout()">Sign Out</button>`;
 
 		if (user.email.toLowerCase() === "ethan@garyjones.co.uk") {
+			console.log("Admin condition reached");
 			document.getElementById("mainContent").innerHTML = `
 				<section id="adminSection">
 					<h2>Admin</h2>

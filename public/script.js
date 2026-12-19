@@ -44,6 +44,20 @@ function loadRecords() {
         });
 }
 
+function deleteRecord(id) {
+    fetch(`/records/${id}`, {
+        method: "DELETE"
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        loadRecords();
+    })
+    .catch(error => {
+        console.error("Failed to delete record:", error);
+    });
+}
+
 document.getElementById("recordForm").addEventListener("submit", function(event) {
     event.preventDefault();
 

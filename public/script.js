@@ -1,3 +1,5 @@
+let recordToDelete = null;
+
 function getDatabaseHealth() {
     fetch("/health")
         .then(response => response.json())
@@ -31,9 +33,12 @@ function loadRecords() {
                 deleteButton.textContent = "Delete";
                 
                 deleteButton.addEventListener("click", () => {
-                    if (confirm(`Delete record ${record.name} (${record.category})?`)) {
-                        deleteRecord(record.id);
-                    }
+                    recordToDelete = record.id;
+                
+                    document.getElementById("deleteMessage").textContent =
+                        `Are you sure you want to delete "${record.title}"?`;
+                
+                    document.getElementById("deleteDialog").showModal();
                 });
 
                 const editButton = document.createElement("button");

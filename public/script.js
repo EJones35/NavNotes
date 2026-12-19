@@ -28,15 +28,14 @@ function loadRecords() {
                 deleteButton.addEventListener("click", () => {
                     deleteRecord(record.id);
                 });
-                
-                recordElement.appendChild(deleteButton);
 
                 recordElement.innerHTML = `
                     <h3>${record.title}</h3>
                     <p>${record.content}</p>
                     <small><b>Category:</b> ${record.category}</small>
                 `;
-
+                
+                recordElement.appendChild(deleteButton);
                 recordList.appendChild(recordElement);
             });
         })

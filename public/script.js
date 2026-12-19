@@ -247,6 +247,7 @@ async function initialise() {
 					    <option value="Objective">Objective</option>
 					    <option value="Other">Other</option>
 					</select>
+					<input type="text" id="customCategory" placeholder="Enter your category" hidden>
 					<textarea id="recordContent" placeholder="Content"></textarea>
 					<button type="submit">Create record</button>
 				</form>
@@ -255,6 +256,12 @@ async function initialise() {
 					<h2>Records</h2>
 					<div id="recordList"></div>
 				</section>`;
+
+		document.getElementById("recordCategory").addEventListener("change", function() {
+		    const customCategory = document.getElementById("customCategory");
+		
+		    customCategory.hidden = this.value !== "Other";
+		});
 
 		document.getElementById("recordForm").addEventListener("submit", function(event) {
 			event.preventDefault();

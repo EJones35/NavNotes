@@ -109,6 +109,20 @@ function editRecord(record) {
     });
 }
 
+document.getElementById("confirmDelete").addEventListener("click", () => {
+    if (recordToDelete !== null) {
+        deleteRecord(recordToDelete);
+        recordToDelete = null;
+    }
+
+    document.getElementById("deleteDialog").close();
+});
+
+document.getElementById("cancelDelete").addEventListener("click", () => {
+    recordToDelete = null;
+    document.getElementById("deleteDialog").close();
+});
+
 document.getElementById("recordForm").addEventListener("submit", function(event) {
     event.preventDefault();
 

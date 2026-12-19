@@ -21,6 +21,12 @@ dialog {
     border-radius: 10px;
 }
 
+#profile-picture {
+	clip-path: circle(25%);
+	height: 1em;
+    width: auto;
+}
+
 #subtitle {
 	text-align: center;
 }

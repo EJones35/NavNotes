@@ -88,7 +88,17 @@ function loadRecords() {
                     recordToEdit = record.id;
 
                     document.getElementById("editTitle").value = record.title;
-                    document.getElementById("editCategory").value = record.category;
+                    const customCategory = document.getElementById("editCustomCategory");
+                    
+                    if (["Information", "Location", "Person", "Objective", ""].includes(record.category)) {
+                        document.getElementById("editCategory").value = record.category;
+                        customCategory.value = "";
+                        customCategory.hidden = true;
+                    } else {
+                        document.getElementById("editCategory").value = "Other";
+                        customCategory.value = record.category;
+                        customCategory.hidden = false;
+                    }
                     document.getElementById("editContent").value = record.content;
 
                     document.getElementById("editDialog").showModal();
@@ -232,6 +242,12 @@ async function initialise() {
         document.getElementById("recordCategory").addEventListener("change", function() {
             const customCategory = document.getElementById("customCategory");
 
+            customCategory.hidden = this.value !== "Other";
+        });
+
+        document.getElementById("editCategory").addEventListener("change", function() {
+            const customCategory = document.getElementById("editCustomCategory");
+        
             customCategory.hidden = this.value !== "Other";
         });
 

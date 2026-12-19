@@ -8,5 +8,5 @@ html {
 }
 
 h1 {
-  text-color: var(--text);
+  color: var(--text);
 }

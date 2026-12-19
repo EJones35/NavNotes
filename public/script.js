@@ -36,7 +36,7 @@ function loadRecords() {
                     recordToDelete = record.id;
                 
                     document.getElementById("deleteMessage").innerHTML =
-                        `<p id="deleteMessage">Are you sure you want to delete <b>${record.title}</b>?</p>`;
+                        `Are you sure you want to delete <b>${record.title}</b>?`;
                 
                     document.getElementById("deleteDialog").showModal();
                 });
@@ -68,7 +68,13 @@ function deleteRecord(id) {
     fetch(`/records/${id}`, {
         method: "DELETE"
     })
-    .then(response => response.json())
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Failed to delete record.");
+        }
+
+        return response.json();
+    })
     .then(data => {
         console.log(data);
         loadRecords();

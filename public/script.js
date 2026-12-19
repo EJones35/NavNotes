@@ -36,5 +36,34 @@ function loadRecords() {
         });
 }
 
+document.getElementById("recordForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("recordTitle").value;
+    const category = document.getElementById("recordCategory").value;
+    const content = document.getElementById("recordContent").value;
+
+    fetch("/records", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            title: title,
+            category: category,
+            content: content
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        loadRecords();
+        document.getElementById("recordForm").reset();
+    })
+    .catch(error => {
+        console.error("Failed to create record:", error);
+    });
+});
+
 getDatabaseHealth()
 loadRecords();

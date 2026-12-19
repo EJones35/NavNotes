@@ -34,6 +34,13 @@ function loadRecords() {
                     deleteRecord(record.id);
                 });
 
+                const editButton = document.createElement("button");
+                editButton.textContent = "Edit";
+                
+                editButton.addEventListener("click", () => {
+                    editRecord(record);
+                });
+
                 recordElement.innerHTML = `
                     <h3>${record.title}</h3>
                     <p>${record.content}</p>
@@ -60,6 +67,37 @@ function deleteRecord(id) {
     })
     .catch(error => {
         console.error("Failed to delete record:", error);
+    });
+}
+
+function editRecord(record) {
+    const title = prompt("Record title:", record.title);
+    if (title === null) return;
+
+    const category = prompt("Record category:", record.category);
+    if (category === null) return;
+
+    const content = prompt("Record content:", record.content);
+    if (content === null) return;
+
+    fetch(`/records/${record.id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            title: title,
+            category: category,
+            content: content
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        loadRecords();
+    })
+    .catch(error => {
+        console.error("Failed to update record:", error);
     });
 }
 

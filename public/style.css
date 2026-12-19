@@ -22,9 +22,11 @@ dialog {
 }
 
 #profile-picture {
-	clip-path: circle(25%);
-	height: 1em;
-    width: auto;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
 }
 
 #subtitle {

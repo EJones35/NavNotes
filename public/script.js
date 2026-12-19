@@ -224,15 +224,12 @@ async function initialise() {
 		            const userElement = document.createElement("div");
 		
 		            const name = document.createElement("h3");
-		            name.textContent = user.name || "Unnamed user";
-		
-		            const email = document.createElement("p");
-		            email.textContent = user.email;
+		            name.textContent = `${user.name} (${user.email})` || "Unnamed user";
 		
 		            const joined = document.createElement("p");
 		            joined.textContent = `Joined: ${user.created_at}`;
 		
-		            userElement.append(name, email, joined);
+		            userElement.append(name, joined);
 		            userList.appendChild(userElement);
 		        });
 		    })

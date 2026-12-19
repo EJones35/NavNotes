@@ -223,7 +223,7 @@ async function initialise() {
 		        users.forEach(user => {
 		            const userElement = document.createElement("div");
 		
-		            const name = document.createElement("h3");
+		            const name = document.createElement("h4");
 		            name.textContent = `${user.name} (${user.email})` || "Unnamed user";
 		
 		            const joined = document.createElement("p");
